@@ -823,3 +823,66 @@ setInterval(fetchBTCData, 5000);
     }
 })();
 
+// ОЖИВЛЕНИЕ КНОПКИ «📥 СКАЧАТЬ ОТЧЁТ»
+(function initDownloadReport() {
+    const dlBtn = document.getElementById('downloadReportBtn');
+    if (!dlBtn) return;
+
+    dlBtn.addEventListener('click', () => {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ru-RU');
+        const timeStr = now.toLocaleTimeString('ru-RU');
+
+        const price = (typeof latestAnalysis !== 'undefined' && latestAnalysis.price)
+            ? '$' + latestAnalysis.price.toFixed(2)
+            : document.getElementById('livePrice').textContent;
+        const direction = (typeof latestAnalysis !== 'undefined' && latestAnalysis.direction)
+            ? latestAnalysis.direction : '—';
+        const prob = (typeof latestAnalysis !== 'undefined' && latestAnalysis.prob)
+            ? latestAnalysis.prob + '%' : '—';
+        const rsi = (typeof latestAnalysis !== 'undefined' && latestAnalysis.rsi)
+            ? latestAnalysis.rsi.toFixed(1) : '—';
+        const sma = (typeof latestAnalysis !== 'undefined' && latestAnalysis.sma)
+            ? '$' + latestAnalysis.sma.toFixed(2) : '—';
+
+        const acc = document.getElementById('btAccuracy')?.textContent || '—';
+        const hits = document.getElementById('btHits')?.textContent || '—';
+        const wallet = document.getElementById('btWallet')?.textContent || '—';
+        const hold = document.getElementById('btHold')?.textContent || '—';
+        const rawLog = (document.getElementById('backtestLog')?.innerText || '').trim();
+
+        const reportText = [
+            '========================================================',
+            '       BTC UNIVERSE PRO — ПРОТОКОЛ ТЕСТИРОВАНИЯ         ',
+            '========================================================',
+            `Дата и время формирования: ${dateStr} ${timeStr}`,
+            `Таймфрейм графика: ${typeof currentTimeframe !== 'undefined' ? currentTimeframe : '1m'}`,
+            '',
+            '--- ТЕКУЩИЕ ПОКАЗАТЕЛИ РЫНКА ---',
+            `Курс Bitcoin (BTC/USD): ${price}`,
+            `Прогноз алгоритма:      ${direction} (вероятность ${prob})`,
+            `Скользящая средняя SMA: ${sma}`,
+            `Индекс силы рынка RSI:  ${rsi}`,
+            '',
+            '--- РЕЗУЛЬТАТЫ САМОПРОВЕРКИ (БЭКТЕСТ) ---',
+            `Точность прогнозов:     ${acc} (${hits})`,
+            `Виртуальный счет робота:${wallet} (старт $1000, комиссия 0.1%)`,
+            `Обычная покупка (Hold): ${hold}`,
+            '',
+            '--- ПОШАГОВЫЙ ЖУРНАЛ ПРОВЕРКИ ---',
+            rawLog || 'Журнал пуст',
+            '========================================================'
+        ].join('\n');
+
+        const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `btc_report_${now.toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    });
+})();
+
