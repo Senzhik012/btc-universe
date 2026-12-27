@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC UNIVERSE — Живой прогноз и мир Биткоина</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-header">
+            <div class="logo-block">
+                <div class="btc-icon">₿</div>
+                <div>
+                    <h1>BTC UNIVERSE <span class="live-pill"><i class="pulse-dot"></i> LIVE</span></h1>
+                    <p class="subtitle">Интерактивный портал: живой прогноз курса, блокчейн, майнинг и обучение</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="manual-btn" id="openManualBtn" title="Руководство по эксплуатации">
+                    <span class="manual-icon">?</span> Справка
+                </button>
+                <div class="price-display">
+                    <div class="price-label">Курс Bitcoin (BTC/USD)</div>
+                    <div class="live-price" id="livePrice">Загрузка...</div>
+                    <div class="price-change" id="priceChange">подключение к бирже</div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-live">📈 Живой прогноз</button>
+            <button class="tab-btn" data-tab="tab-backtest">🎯 Проверка точности</button>
+            <button class="tab-btn" data-tab="tab-mining">⛏️ Майнинг и Блокчейн</button>
+            <button class="tab-btn" data-tab="tab-learn">📖 База и Квиз</button>
+        </nav>
+
+        <main id="tab-live" class="tab-content active">
+            <div class="forecast-banner" id="forecastBanner">
+                <div class="forecast-left">
+                    <span class="f-tag">АЛГОРИТМИЧЕСКИЙ ПРОГНОЗ</span>
+                    <h2 id="forecastTitle">Анализируем график...</h2>
+                    <p id="forecastReason">Ожидаем получение свежих котировок с биржи.</p>
+                </div>
+                <div class="forecast-right">
+                    <div class="prob-circle">
+                        <span id="probValue">--%</span>
+                        <small>точность</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-toolbar">
+                    <div class="tf-buttons">
+                        <button class="tf-btn active" data-tf="1m">1 мин</button>
+                        <button class="tf-btn" data-tf="15m">15 мин</button>
+                        <button class="tf-btn" data-tf="1h">1 час</button>
+                        <button class="tf-btn" data-tf="1d">1 день</button>
+                    </div>
+                    <div class="chart-legend">
+                        <span><i class="line-blue"></i> Цена BTC</span>
+                        <span><i class="line-orange"></i> Средняя (SMA 10)</span>
+                        <span class="hover-readout" id="chartHoverInfo">Наведи курсор на график</span>
+                    </div>
+                </div>
+                <canvas id="liveChart" width="900" height="310"></canvas>
+            </div>
+
+            <div class="indicators-grid">
+                <div class="ind-card">
+                    <div class="ind-name">Индекс силы рынка (RSI 14)</div>
+                    <div class="ind-val" id="rsiValue">--</div>
+                    <p class="ind-desc" id="rsiDesc">Определяет перекупленность или перепроданность.</p>
+                </div>
+                <div class="ind-card">
+                    <div class="ind-name">Направление тренда (SMA 10)</div>
+                    <div class="ind-val" id="trendValue">--</div>
+                    <p class="ind-desc" id="trendDesc">Сравнение текущей цены со средней за 10 шагов.</p>
+                </div>
+                <div class="ind-card">
+                    <div class="ind-name">Импульс скорости (3 шага)</div>
+                    <div class="ind-val" id="momentumValue">--</div>
+                    <p class="ind-desc">Показывает темп ускорения или замедления цены.</p>
+                </div>
+            </div>
+        </main>
+
+        <section id="tab-backtest" class="tab-content">
+            <div class="bt-intro">
+                <div>
+                    <h2>🎯 Самопроверка алгоритма на прошедшем участке графика</h2>
+                    <p class="muted-text">Алгоритм смотрит на цену в прошлом и сверяет свой прогноз с тем, что произошло на самом деле (старт с $1000).</p>
+                </div>
+                <div class="bt-actions">
+                    <button class="secondary-btn" id="downloadReportBtn">📥 Скачать отчёт</button>
+                    <button class="primary-btn" id="runBacktestBtn">🔄 Пересчитать проверку</button>
+                </div>
+            </div>
+
+            <div class="bt-metrics">
+                <div class="bt-card">
+                    <span>Точность прогнозов</span>
+                    <b id="btAccuracy">--%</b>
+                    <small id="btHits">Угадано 0 из 0 шагов</small>
+                </div>
+                <div class="bt-card">
+                    <span>Виртуальный счет робота</span>
+                    <b id="btWallet">$1000.00</b>
+                    <small>С учетом комиссии 0.1%</small>
+                </div>
+                <div class="bt-card">
+                    <span>Обычная покупка (Hold)</span>
+                    <b id="btHold">$1000.00</b>
+                    <small>Если просто купить и ждать</small>
+                </div>
+            </div>
+
+            <div class="log-panel">
+                <div class="log-header">КАК ПРОГРАММА УГАДЫВАЛА ДВИЖЕНИЕ КУРСА (ПОШАГОВЫЙ ОТЧЕТ)</div>
+                <div class="log-body" id="backtestLog"></div>
+            </div>
+        </section>
+
+        <section id="tab-mining" class="tab-content">
+            <div class="mining-grid">
+                <div class="panel-card">
+                    <h3>⛏️ Симулятор добычи блока (Proof-of-Work)</h3>
+                    <p class="muted-text">Введи данные транзакции и запусти подбор числа Nonce, чтобы найти криптографический хэш блока, начинающийся с нулей.</p>
+
+                    <label class="field-lbl">Данные транзакции в блоке:</label>
+                    <input type="text" id="blockDataInput" value="Блок #890120: Арсений -> 0.5 BTC">
+
+                    <label class="field-lbl">Сложность сети (количество нулей в начале):</label>
+                    <select id="difficultySelect">
+                        <option value="2">Лёгкая (00) — мгновенно</option>
+                        <option value="3" selected>Средняя (000) — пару секунд</option>
+                        <option value="4">Сложная (0000) — десятки тысяч попыток</option>
+                    </select>
+
+                    <button class="primary-btn full-w" id="mineBtn">⚡ Начать добычу блока</button>
+
+                    <div class="mining-status" id="miningStatus">
+                        <div>Попытка (Nonce): <b id="nonceCounter">0</b></div>
+                        <div>Найденный хэш: <code id="hashOutput">ожидание запуска...</code></div>
+                        <div id="mineTimeInfo" class="mine-time"></div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>🔗 Как устроен блокчейн простыми словами</h3>
+                    <ul class="info-list">
+                        <li><b>Блок</b> — это страница цифровой бухгалтерской книги, куда записываются переводы пользователей.</li>
+                        <li><b>Хэш (SHA-256)</b> — уникальный цифровой отпечаток блока. Изменишь хоть одну букву в переводе — отпечаток полностью сломается.</li>
+                        <li><b>Защита от взлома</b> — каждый новый блок хранит отпечаток предыдущего, поэтому переписать историю переводов в прошлом невозможно.</li>
+                        <li><b>Эмиссия 21 млн</b> — в коде Биткоина заложен строгий предел монет, что защищает его от бесконечной печати, как у обычных валют.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-learn" class="tab-content">
+            <div class="learn-grid">
+                <div class="panel-card">
+                    <div class="quiz-top">
+                        <h3>🎓 Мини-тест: проверь свои знания</h3>
+                        <span class="q-badge" id="quizProgress">Вопрос 1 из 5</span>
+                    </div>
+                    <div id="quizBody"></div>
+                </div>
+
+                <div class="panel-card">
+                    <h3>📚 Словарь трейдера и криптографа</h3>
+                    <div class="glossary-item">
+                        <b>Волатильность</b>
+                        <p>Сила колебаний цены. Высокая волатильность означает, что курс может резко вырасти или упасть за короткое время.</p>
+                    </div>
+                    <div class="glossary-item">
+                        <b>Скользящая средняя (SMA)</b>
+                        <p>Среднее арифметическое цены за последние N шагов. Помогает увидеть чистый тренд без случайного шума.</p>
+                    </div>
+                    <div class="glossary-item">
+                        <b>Индекс RSI</b>
+                        <p>Показатель от 0 до 100. Значения ниже 35 говорят о перепроданности (шанс роста), выше 68 — о перегреве рынка.</p>
+                    </div>
+                    <div class="glossary-item">
+                        <b>Халвинг (Halving)</b>
+                        <p>Событие раз в 4 года, когда награда майнерам за добытый блок уменьшается ровно вдвое.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="manualModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📘 Справка по эксплуатации</h3>
+                <button class="modal-close" id="closeManualBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="manual-step">
+                    <span class="step-num">1</span>
+                    <div><b>Живой прогноз:</b> график обновляется сам каждые 5 секунд. Выбирай масштаб (1 мин – 1 день) и наводи курсор на линию для точной цены.</div>
+                </div>
+                <div class="manual-step">
+                    <span class="step-num">2</span>
+                    <div><b>Проверка точности:</b> тестирует алгоритм на последних 50 точках графика, считает % угаданных движений и позволяет скачать отчёт.</div>
+                </div>
+                <div class="manual-step">
+                    <span class="step-num">3</span>
+                    <div><b>Майнинг и Блокчейн:</b> введи текст транзакции, выбери сложность и нажми «Начать добычу блока» для подбора числа Nonce.</div>
+                </div>
+                <div class="manual-step">
+                    <span class="step-num">4</span>
+                    <div><b>База и Квиз + Помощник:</b> изучай термины, проходи тест из 5 вопросов или задай вопрос в чате в правом нижнем углу.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="assistant-fab" id="assistantToggle">🤖 Помощник</button>
+
+    <div class="assistant-window" id="assistantWindow">
+        <div class="assistant-header">
+            <div>
+                <b>BTC-Ассистент</b>
+                <small>Отвечаю по графику, терминам и формулам</small>
+            </div>
+            <button class="assistant-close" id="assistantClose">✕</button>
+        </div>
+
+        <div class="assistant-messages" id="assistantMessages">
+            <div class="msg bot">Привет! Я помогу разобраться в сайте, объясню текущий прогноз или расскажу про термины криптографии. Нажми на вопрос ниже или напиши свой!</div>
+        </div>
+
+        <div class="assistant-chips">
+            <button class="chip-btn" data-q="Объясни текущий прогноз">Что сейчас по прогнозу?</button>
+            <button class="chip-btn" data-q="Что такое RSI и SMA?">Что такое RSI и SMA?</button>
+            <button class="chip-btn" data-q="Как работает майнинг?">Как работает майнинг?</button>
+            <button class="chip-btn" data-q="Как пользоваться сайтом?">Как пользоваться сайтом?</button>
+        </div>
+
+        <div class="assistant-input-row">
+            <input type="text" id="assistantInput" placeholder="Задай вопрос...">
+            <button id="assistantSend">➤</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
