@@ -639,3 +639,38 @@ input:-webkit-autofill:focus {
 #glossaryFilteredList::-webkit-scrollbar-thumb:hover {
     background: #38bdf8;
 }
+
+/* Аккуратный скроллбар и перенос длинных чисел в окне BTC-Ассистента */
+.assistant-messages {
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #2d3a52 #090e1a;
+}
+
+.msg {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+.assistant-messages::-webkit-scrollbar,
+.log-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.assistant-messages::-webkit-scrollbar-track,
+.log-body::-webkit-scrollbar-track {
+    background: #090e1a;
+    border-radius: 6px;
+}
+
+.assistant-messages::-webkit-scrollbar-thumb,
+.log-body::-webkit-scrollbar-thumb {
+    background: #2d3a52;
+    border-radius: 6px;
+}
+
+.assistant-messages::-webkit-scrollbar-thumb:hover,
+.log-body::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+}
