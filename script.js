@@ -82,6 +82,9 @@ function updateHeaderBTC(price, changePct) {
     const chEl = document.getElementById('priceChange');
     chEl.textContent = `${changePct >= 0 ? '▲ +' : '▼ '}${changePct.toFixed(2)}% за период`;
     chEl.style.color = changePct >= 0 ? '#10b981' : '#ef4444';
+
+    if (window.BTC_Core && BTC_Core.lang === 'en') BTC_Core.applyTranslations();
+
 }
 
 // Расчет RSI
@@ -193,6 +196,9 @@ function analyzeMarket() {
 
     drawLiveChart();
     runBacktest();
+
+    if (window.BTC_Core && BTC_Core.lang === 'en') BTC_Core.applyTranslations();
+
 }
 
 // Отрисовка графика
@@ -716,13 +722,8 @@ setInterval(fetchBTCData, 5000);
 // 10. СИСТЕМА АКТИВАЦИИ ПО КЛЮЧУ (SHA-256) — ЗАКРЫТЫЙ РЕЖИМ
 (function initLicenseGate() {
     // Хранятся только криптографические хэши SHA-256 от 5 уникальных ключей
-    const allowedHashes = [
-        "5b4fcb655ce4ea08f7934d889c0ccc10cd4c2635812c74326f61927c542bb0cb",
-        "f03d0788ebcaee59f283924cf2bcd2f06d09cb5458be2f845f9dbdc417026999",
-        "222cbfce602ee86429924d3163d19c3ca9232056a3107e078aa515f179b53655",
-        "6c68793b429d13f494b96b8e86c4a9611e0d039a7dcb1db1a0839f749f4fcd1c",
-        "a41b83fe4344c12a1c0c7473fa7a98918b7d414bdd7c65f212093134c7ecfe63"
-    ];
+       const allowedHashes = window.EXTRA_PRO_HASHES || [];
+
 
 
     async function getKeyHash(str) {
@@ -756,13 +757,15 @@ setInterval(fetchBTCData, 5000);
         localStorage.setItem('btc_universe_license', hash);
         overlay.style.display = 'none';
 
-        const headerRight = document.querySelector('.header-right');
-        if (headerRight && !document.getElementById('proBadgeBox')) {
+                     const targetRow = document.getElementById('top-controls-row') || document.querySelector('.header-right');
+        if (targetRow && !document.getElementById('proBadgeBox')) {
             const badge = document.createElement('div');
             badge.id = 'proBadgeBox';
-            badge.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.45);color:#fbbf24;padding:6px 10px;border-radius:20px;font-size:11.5px;font-weight:700;';
+            badge.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.45);color:#fbbf24;padding:0 10px;height:30px;border-radius:8px;font-size:12px;font-weight:700;margin:0;';
             badge.innerHTML = `👑 PRO <button id="logoutLicenseBtn" title="Заблокировать" style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:11px;padding:0 2px;">✕</button>`;
-            headerRight.prepend(badge);
+            targetRow.prepend(badge);
+
+
 
             document.getElementById('logoutLicenseBtn').onclick = () => {
                 localStorage.removeItem('btc_universe_license');
